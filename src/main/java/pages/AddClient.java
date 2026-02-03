@@ -1,7 +1,10 @@
 package pages;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.Select;
@@ -147,7 +150,10 @@ public class AddClient {
     }
 
     public void enterBirthDate(String date) {
-        birthDate.sendKeys(date);
+       // birthDate.sendKeys(date);
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].setAttribute('value','"+date+"')",birthDate);
+
     }
 
     public void enterTaxDetails(String vat, String tax) {
@@ -162,4 +168,38 @@ public class AddClient {
     public void clickCancel() {
         cancelButton.click();
     }
+
+    @FindBy(id="select2-client_language-container")
+    WebElement languageContainer;
+
+    @FindBy(id="select2-client_country-container")
+    WebElement countryContainer;
+
+    @FindBy(id="select2-client_gender-container")
+    WebElement genderContainer;
+
+    @FindBy (xpath = "//input[@aria-label='Search']")
+    WebElement searchBox;
+
+    public void setLanguage(String language)
+    {
+        languageContainer.click();
+        searchBox.sendKeys(language);
+        driver.findElement(By.xpath("//li[normalize-space()='"+language+"']")).click();
+    }
+
+    public void setCountry(String country)
+    {
+        countryContainer.click();
+        searchBox.sendKeys(country);
+        driver.findElement(By.xpath("//li[normalize-space()='"+country+"']")).click();
+    }
+
+    public void setGender(String gender)
+    {
+        genderContainer.click();
+        driver.findElement(By.xpath("//li[normalize-space()='"+gender+"']")).click();
+    }
+
+
 }

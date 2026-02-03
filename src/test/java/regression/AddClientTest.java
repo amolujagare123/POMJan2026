@@ -33,6 +33,12 @@ public class AddClientTest {
         addClient.enterClientName("Amol");
         addClient.enterClientSurname("Ujagare");
 
+        addClient.setLanguage("Spanish");
+        addClient.setCountry("Malaysia");
+        addClient.setGender("Female");
+        addClient.enterBirthDate("23/01/2098");
+
+
         addClient.enterAddress(
                 "Shivaji Nagar",
                 "Near Bus Stand"
@@ -55,7 +61,8 @@ public class AddClientTest {
                 "TAX67890"
         );
 
-       // addClient.clickSave();
+
+        addClient.clickSave();
     }
 }
 
