@@ -1,7 +1,9 @@
 package regression;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
@@ -47,7 +49,8 @@ public class AddClientDPTest {
             String webAddress,
             String gender,
             String birthdate,
-            String vatId,String tax
+            String vatId,String tax,
+            String expected,String xpathActual
     ) {
 
         Menu menu = new Menu(driver);
@@ -76,12 +79,28 @@ public class AddClientDPTest {
 
         addClient.setCountry(country);
         addClient.setGender(gender);
-        addClient.enterBirthDate(birthdate);
+      //  addClient.enterBirthDate(birthdate);
 
         // Excel has only VAT ID column as per your latest sheet
         addClient.enterTaxDetails(vatId,tax);
 
-       // addClient.clickSave();
+       addClient.clickSave();
+
+
+      //  String expected = "Dublicat Entry. Please Verify" ;
+        String actual = "";
+        try {
+            actual = driver.findElement(By.xpath(xpathActual)).getText();
+
+        }
+        catch ( Exception c)
+        {
+
+        }
+        System.out.println("expected="+expected);
+        System.out.println("actual="+actual);
+
+        Assert.assertEquals(actual,expected);
     }
 
     @DataProvider
