@@ -5,15 +5,14 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.Test;
 import pages.ForgotPassword;
 import pages.Login;
+import utility.OpenUrl;
 
-public class ForgotPasswordTest {
+public class ForgotPasswordTest extends OpenUrl {
 
     @Test
     public void loginTest()
     {
-        WebDriver driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("http://localhost/ip");
+
 
         Login login = new Login(driver);
         login.clickForgotPassword();

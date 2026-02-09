@@ -1,15 +1,14 @@
-package regression;
+package DBTesting;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import pages.AddClient;
 import pages.Login;
 import pages.Menu;
+import utility.DoLogin;
 
 import java.io.IOException;
 import java.sql.*;
@@ -19,21 +18,8 @@ import static util.ForDataProvider.getMyData;
 import static utility.Conversion.getCountry;
 import static utility.Conversion.getGender;
 
-public class AddClientDBTest {
-    WebDriver driver;
-    @BeforeClass
-    public void doLogin()
-    {
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("http://localhost/ip");
+public class AddClientDBTest  extends DoLogin {
 
-        Login login = new Login(driver);
-
-        login.setUsername("amolujagare@gmail.com");
-        login.setPassword("admin123");
-        login.clickLogin();
-    }
 
     @Test(dataProvider = "getData")
     public void addClientTest(
